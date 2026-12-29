@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f5eddf">
+<title>강화 100일 감자 농장</title>
+<style>
+@import url('https://googleapis.com');
+
+:root {
+--bg:#f6efdf;
+--paper:#fffaf0;
+--brown:#76543b;
+--dark:#493b2d;
+--green:#78975b;
+--lightgreen:#dce9bd;
+--orange:#e9a65c;
+--line:#e9ddc8;
+}
+• {box-sizing:border-box}
+body {
+margin:0;
+background:#e9e1d3;
+color:var(--dark);
+font-family:'Noto Sans KR',sans-serif;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+#app {
+width:100%;
+max-width:430px;
+min-height:100dvh;
+margin:auto;
+background:var(--bg);
+position:relative;
+overflow:hidden;
+padding-bottom:35px;
+}
+header {padding:20px 19px 12px}
+.topline {
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.logo {
+font-family:'Jua',sans-serif;
+font-size:23px;
+color:var(--brown);
+}
+.profile {
+background:white;
+border-radius:30px;
+padding:8px 12px;
+font-size:12px;
+color:var(--brown);
+font-weight:700;
+border:1px solid var(--line);
+}
+.status {
+margin-top:15px;
+background:var(--paper);
+padding:14px;
+border-radius:18px;
+border:1px solid var(--line);
+}
+.status-top {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+.day {font-family:'Jua';font-size:20px}
+.remain {font-size:12px;color:#9b876e}
+.stage-badge {
+margin-top:11px;
+background:#f5f0e5;
+border:1px solid var(--line);
+padding:9px 12px;
+border-radius:11px;
+color:var(--brown);
+font-size:13px;
+font-weight:700;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.stage-badge span {font-size:11px;font-weight:500;color:#8e7b63}
+.status-bottom {
+display:flex;
+justify-content:space-between;
+margin-top:12px;
+align-items:center;
+gap:6px;
+}
+.points {
+font-family:'Jua';
+color:#b87b36;
+font-size:17px;
+white-space:nowrap;
+}
+.weather {
+font-size:11px;
+color:#71845d;
+background:#edf2df;
+border-radius:20px;
+padding:7px 10px;
+line-height:1.3;
+}
+main {padding:0 15px}
+.section-title {
+font-family:'Jua';
+font-size:19px;
+margin:18px 3px 8px;
+}
+.farm {
+position:relative;
+height:340px;
+border-radius:24px;
+overflow:hidden;
+background:linear-gradient(#d9ebdc 0%,#edf0cf 57%,#adbd79 58%,#8d9c5e 100%);
+border:4px solid #fffaf0;
+box-shadow:0 5px 15px #59482b12;
+}
+.farm-sun {
+position:absolute;
+top:22px;left:25px;
+width:44px;height:44px;
+background:#ffdc91;
+border-radius:50%;
+box-shadow:0 0 0 9px #ffdc9130;
+}
+.cloud {
+position:absolute;
+top:55px;right:32px;
+font-size:36px;
+opacity:.7;
+}
+.photo-btn {
+position:absolute;
+top:12px;right:12px;
+z-index:3;
+background:#fffaf0;
+border:0;
+border-radius:20px;
+padding:8px 11px;
+font-size:11px;
+font-weight:700;
+color:var(--brown);
+box-shadow:0 2px 6px #3332;
+}
+.field {
+position:absolute;
+left:-5%;
+width:110%;
+height:140px;
+bottom:20px;
+background:repeating-linear-gradient(175deg,#88623d 0px,#a47b4d 25px,#87623d 44px);
+border-radius:50% 50% 0 0;
+}
+.plant {
+position:absolute;
+z-index:2;
+bottom:104px;
+left:50%;
+transform:translateX(-50%);
+width:210px;
+height:180px;
+}
+.plant svg {width:100%;height:100%;overflow:visible}
+.sign {
+position:absolute;
+bottom:12px;
+right:15px;
+z-index:3;
+background:#bc8955;
+color:#fff3d8;
+padding:9px 13px;
+border:4px solid #95653d;
+border-radius:5px;
+transform:rotate(-3deg);
+font-family:'Jua';
+font-size:14px;
+box-shadow:2px 4px 4px #44331c44;
+}
+.farm-caption {
+position:absolute;
+left:15px;bottom:15px;
+z-index:3;
+font-size:11px;
+color:white;
+text-shadow:1px 1px 3px #333;
+max-width:60%;
+line-height:1.4;
+}
+.progress {
+margin-top:13px;
+background:var(--paper);
+padding:13px;
+border-radius:16px;
+border:1px solid var(--line);
+}
+.progress-label {
+display:flex;
+justify-content:space-between;
+font-size:12px;
+margin-bottom:8px;
+}
+.progress-bar {
+height:9px;
+border-radius:20px;
+background:#e8dfcc;
+overflow:hidden;
+}
+.progress-fill {
+height:100%;
+background:linear-gradient(90deg,#a7c47b,#6f9857);
+border-radius:20px;
+transition:width .4s;
+}
+.cert-banner {
+margin-top:11px;
+width:100%;
+background:#fdf6e4;
+border:1.5px dashed #d4a359;
+border-radius:14px;
+padding:11px 14px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+color:var(--brown);
+font-size:12px;
+font-weight:700;
+}
+.cert-banner span {
+background:#e9a65c;
+color:white;
+padding:4px 9px;
+border-radius:12px;
+font-size:11px;
+}
+.subtitle {
+font-size:11px;
+color:#9a8a73;
+margin:0 3px 12px;
+line-height:1.5;
+}
+.games {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.game-card {
+position:relative;
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:17px;
+padding:13px 12px;
+min-height:136px;
+text-align:left;
+color:var(--dark);
+transition:transform .15s;
+}
+.game-card:active:not(.locked) {transform:scale(.97)}
+.game-card.current {
+border:2px solid var(--green);
+background:#fcfdf7;
+}
+.game-card.completed {
+background:#f4f7ec;
+border-color:#c6d6b3;
+}
+.game-card.locked {
+background:#efe8da;
+opacity:.72;
+}
+.game-badge {
+position:absolute;
+top:10px;right:10px;
+font-size:10px;
+padding:3px 7px;
+border-radius:10px;
+font-weight:700;
+}
+.badge-now {background:var(--green);color:white}
+.badge-done {background:#dce9bd;color:#4f6b33}
+.badge-lock {background:#dfd5c3;color:#8a7963}
+.game-icon {font-size:28px}
+.game-name {
+display:block;
+font-family:'Jua';
+font-size:15px;
+margin-top:7px;
+}
+.game-desc {
+display:block;
+color:#8c7c68;
+font-size:10px;
+margin-top:4px;
+line-height:1.45;
+}
+.game-card.full-span {
+grid-column:1 / -1;
+min-height:105px;
+display:flex;
+align-items:center;
+gap:13px;
+}
+.game-card.full-span .game-icon {font-size:34px}
+.game-card.full-span .game-name {margin-top:0}
+.diary {
+background:var(--paper);
+border-radius:19px;
+border:1px solid var(--line);
+padding:15px;
+margin-top:22px;
+}
+.diary textarea {
+width:100%;
+border:1px solid var(--line);
+background:#fbf7ec;
+padding:12px;
+border-radius:12px;
+resize:none;
+height:72px;
+outline:none;
+font-size:13px;
+}
+.primary {
+width:100%;
+border:0;
+border-radius:13px;
+background:var(--green);
+color:white;
+padding:12px;
+font-family:'Jua';
+font-size:15px;
+margin-top:9px;
+}
+.secondary {
+width:100%;
+border:1px solid var(--line);
+border-radius:13px;
+background:#f3ebdc;
+color:var(--brown);
+padding:11px;
+font-family:'Jua';
+font-size:14px;
+margin-top:8px;
+}
+.diary-item {
+padding:11px 0;
+border-bottom:1px dashed var(--line);
+font-size:12px;
+line-height:1.6;
+}
+.diary-item:last-child {border-bottom:0}
+.diary-date {color:#a18c70;font-size:10px;margin-bottom:2px}
+.modal {
+position:fixed;
+inset:0;
+background:#32291f99;
+z-index:20;
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+.modal.show {display:flex}
+.modal-box {
+width:100%;
+max-width:390px;
+max-height:85dvh;
+overflow:auto;
+background:var(--paper);
+border-radius:24px;
+padding:20px;
+position:relative;
+animation:pop .2s ease;
+}
+@keyframes pop {
+from {transform:translateY(12px);opacity:0}
+to {transform:translateY(0);opacity:1}
+}
+.modal-title {
+font-family:'Jua';
+font-size:21px;
+margin:0 0 8px;
+padding-right:28px;
+}
+.modal-desc {font-size:12px;color:#7e6e59;line-height:1.65;margin:0}
+.close {
+position:absolute;
+right:17px;top:16px;
+border:0;
+background:#f0e8d9;
+border-radius:50%;
+width:30px;height:30px;
+font-size:17px;
+}
+.nickname-input {
+width:100%;
+padding:13px;
+border:1px solid var(--line);
+border-radius:12px;
+background:white;
+margin-top:15px;
+outline:none;
+}
+.play-area {
+background:#e9e6cf;
+border-radius:17px;
+min-height:220px;
+margin-top:15px;
+padding:15px;
+position:relative;
+overflow:hidden;
+}
+.play-info {
+display:flex;
+justify-content:space-between;
+font-family:'Jua';
+font-size:15px;
+color:var(--brown);
+}
+.holes {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px 13px;
+margin-top:26px;
+}
+.hole {
+border:0;
+height:54px;
+border-radius:50%;
+background:radial-gradient(ellipse,#382c22 30%,#151714 72%);
+box-shadow:0 5px 0 #6b5638;
+font-size:24px;
+color:#b2c77c;
+}
+.hole.done {background:#c8dba1;box-shadow:0 0 0 2px #86a56b}
+.shoot-area {
+display:flex;
+justify-content:center;
+align-items:end;
+height:175px;
+gap:12px;
+position:relative;
+}
+.stem {
+width:42px;
+height:130px;
+position:relative;
+border:0;
+background:transparent;
+transition:.25s;
+}
+.stem:before {
+content:'';
+position:absolute;
+bottom:0;left:17px;
+width:9px;height:110px;
+background:#558c48;
+border-radius:10px;
+}
+.stem:after {
+content:'';
+position:absolute;
+top:8px;left:2px;
+width:39px;height:28px;
+background:#80ad5b;
+border-radius:100% 0 100% 0;
+transform:rotate(-30deg);
+}
+.stem.thin {transform:scale(.68);opacity:.9}
+.stem.thin:before {background:#91a85d}
+.stem.removed {opacity:0;transform:translateY(90px)}
+.weeds {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:25px;
+}
+.weed {
+border:0;
+background:#a3b879;
+border-radius:50% 50% 30% 30%;
+height:57px;
+font-size:26px;
+transition:.25s;
+}
+.weed.removed {opacity:0;transform:translateY(50px) rotate(30deg)}
+.cards {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:18px;
+}
+.choice {
+min-height:116px;
+background:#f2ebdb;
+border:2px solid transparent;
+border-radius:14px;
+padding:10px 6px;
+font-family:'Jua';
+color:var(--brown);
+font-size:12px;
+line-height:1.35;
+}
+.choice span {display:block;font-size:28px;margin-bottom:8px}
+.choice.selected {border-color:var(--green);background:#e9f0d9}
+.soil-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:18px;
+}
+.soil-cell {
+border:0;
+height:56px;
+border-radius:14px;
+background:#8c653e;
+box-shadow:0 4px 0 #69492a;
+font-size:24px;
+color:#f5e6cc;
+transition:.2s;
+}
+.soil-cell:active {transform:translateY(2px)}
+.soil-cell.dug-potato {
+background:#f5e3b8;
+box-shadow:0 0 0 2px #c8964e;
+}
+.soil-cell.dug-empty {
+background:#cbb99f;
+box-shadow:none;
+font-size:18px;
+}
+.result {
+margin-top:15px;
+background:#eef2df;
+border-radius:13px;
+padding:14px;
+text-align:center;
+font-size:12.5px;
+line-height:1.65;
+display:none;
+}
+.result.show {display:block}
+.gallery-item {
+background:#f2ecdf;
+padding:12px;
+border-radius:15px;
+margin-top:13px;
+}
+.gallery-img {
+height:150px;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:62px;
+background:linear-gradient(#dcebd5 50%,#97744e 50%);
+overflow:hidden;
+}
+.gallery-img img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.gallery-item p {font-size:12px;line-height:1.6;margin:9px 0 0}
+
+/* 수확 인증서 카드 스타일 */
+.cert-card {
+margin-top:12px;
+background:linear-gradient(180deg,#fffdf7 0%,#f5ebd6 100%);
+border:3px double #c59b5f;
+border-radius:18px;
+padding:20px 16px;
+text-align:center;
+position:relative;
+}
+.cert-tag {
+display:inline-block;
+background:#78975b;
+color:white;
+font-size:10px;
+padding:4px 10px;
+border-radius:20px;
+font-weight:700;
+letter-spacing:1px;
+}
+.cert-head {
+font-family:'Jua';
+font-size:22px;
+color:var(--brown);
+margin:10px 0 4px;
+}
+.cert-sub {
+font-size:11px;
+color:#8f7b62;
+margin-bottom:14px;
+}
+.cert-stats {
+background:rgba(255,255,255,0.75);
+border:1px solid #e3d5bc;
+border-radius:12px;
+padding:12px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+margin:12px 0;
+}
+.cert-stat b {
+display:block;
+font-family:'Jua';
+font-size:17px;
+color:#b87b36;
+margin-top:3px;
+}
+.cert-stat span {font-size:10px;color:#7e6e59}
+.cert-stamp {
+width:56px;height:56px;
+border:2px solid #c95b4b;
+color:#c95b4b;
+border-radius:50%;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+font-family:'Jua';
+font-size:11px;
+line-height:1.2;
+transform:rotate(-12deg);
+margin-top:6px;
+}
+
+.toast {
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translate(-50%,20px);
+background:#493d2d;
+color:white;
+padding:12px 19px;
+border-radius:30px;
+font-size:12px;
+opacity:0;
+pointer-events:none;
+z-index:50;
+transition:.25s;
+white-space:nowrap;
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+footer {
+text-align:center;
+color:#ad9c83;
+font-size:10px;
+padding:25px 0 10px;
+}
+@media(min-width:500px) {
+body {padding:20px 0}
+#app {border-radius:28px;box-shadow:0 10px 50px #46351c22}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="topline">
+<div class="logo">🥔 강화 100일 감자농장</div>
+<button class="profile" onclick="editNickname()">🧑‍🌾 <span id="nickname">농부님</span></button>
+</div>
+<div class="status">
+<div class="status-top">
+<div class="day" id="dayText">D+1일차</div>
+<div class="remain" id="remainText">수확까지 D-99</div>
+</div>
+<div class="stage-badge">
+<b id="stageTitle">1단계 · 파종기 🌱</b>
+<span id="stagePeriod">3월 말 ~ 4월 초</span>
+</div>
+<div class="status-bottom">
+<div class="points">⭐ <span id="score">0</span> P</div>
+<div class="weather" id="weatherText">☀️ 강화군 맑음 16°C · 내일 비 예보</div>
+</div>
+</div>
+</header>
+
+<main>
+<div class="section-title">우리들의 강화도 감자밭 🌷</div>
+<div class="farm">
+<div class="farm-sun"></div>
+<div class="cloud">☁️</div>
+<button class="photo-btn" onclick="openGallery()">📷 실제 밭 사진첩</button>
+<div class="field"></div>
+<div class="plant" id="plant"></div>
+<div class="farm-caption" id="farmCaption"></div>
+<div class="sign">🌱 <span id="signName">우리집 감자밭</span></div>
+</div>
+<div class="progress">
+<div class="progress-label">
+<b>🥔 100일 감자 성장 기록 (<span id="stampCount">0/5</span> 완료)</b>
+<span id="progressText">1 / 100일</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<button class="cert-banner" onclick="openCertificate()">
+<div>📜 나의 100일 농사 기록 & 수확 인증서</div>
+<span>열어보기</span>
+</button>
+</div>
+
+<div class="section-title">단계별 오늘의 밭일 🧺</div>
+<p class="subtitle">단계별로 1회 완료 도장을 찍어보세요! 실제 밭이 자랄 때마다 새 밭일이 열립니다.</p>
+<div class="games" id="gameGrid"></div>
+
+<div class="diary">
+<div class="section-title" style="margin-top:0">📖 농사 한 줄 일기</div>
+<p class="subtitle" id="todayLabel"></p>
+<textarea id="diaryInput" maxlength="100" placeholder="오늘 감자밭 소식이나 수확을 기다리는 마음을 적어보세요."></textarea>
+<button class="primary" onclick="saveDiary()">일기 저장하기 (+10P) 💌</button>
+<div id="diaryList"></div>
+</div>
+</main>
+<footer>Made with 🌱 and love · 강화 100일 감자 농장</footer>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-box" id="modalContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+[운영자 설정 구역]
+실제 농사 진행에 맞춰 아래 값만 수정해 배포하면 참여자 화면이 업데이트됩니다.
+===================================================================== */
+const FARM_CONFIG = {
+currentStage: 1, // 현재 생육 단계 (1:파종기, 2:출아기, 3:순치기, 4:생장·개화기, 5:수확기)
+farmStartDate: '2026-03-28', // 실제 파종일 (YYYY-MM-DD 형식)
+weatherText: '☀️ 강화군 맑음 16°C · 내일 비 예보',
+
+// 실제 밭 사진첩 (photoUrl에 실제 이미지 경로를 넣으면 이모지 대신 사진이 표시됩니다)
+photos: [
+{
+stage: 1,
+title: '3월 말 · 강화도 밭갈이 및 씨감자 파종',
+desc: '해풍이 잘 통하는 강화도 밭에 고랑을 만들고, 정성껏 싹을 틔운 씨감자를 심었습니다.',
+emoji: '🌱',
+photoUrl: ''
+},
+{
+stage: 2,
+title: '4월 중순 · 비닐을 뚫고 올라온 첫 새싹',
+desc: '따뜻한 봄볕을 받고 흙을 밀어 올린 초록빛 감자순이 모습을 드러냈어요.',
+emoji: '🌿',
+photoUrl: ''
+},
+{
+stage: 3,
+title: '5월 초 · 튼튼한 알감자를 위한 순치기',
+desc: '영양분이 한곳으로 모이도록 잔가지를 솎아주고 굵은 주순 1~2개만 남겼습니다.',
+emoji: '🍃',
+photoUrl: ''
+},
+{
+stage: 5,
+title: '6월 중순 · 포슬포슬 강화 햇감자 수확',
+desc: '100일의 기다림 끝에 땅속에서 굵게 여문 햇감자를 수확해 보내드립니다.',
+emoji: '🥔',
+photoUrl: ''
+}
+ ]
+};
+/* ===================================================================== */
+
+const STAGES = {
+1: { title: '1단계 · 파종기 🌱', period: '1~20일차 (3월 말~)', caption: '따뜻한 흙속에서 씨감자가 뿌리를 내리고 있어요.' },
+2: { title: '2단계 · 출아기 🌿', period: '21~40일차 (4월 중순~)', caption: '비닐 아래에서 초록 새싹이 햇빛을 찾아 올라와요.' },
+3: { title: '3단계 · 순치기 🍃', period: '41~60일차 (5월 초~)', caption: '튼튼한 주순에 양분이 모이도록 곁순을 정리해요.' },
+4: { title: '4단계 · 생장·개화기 🌼', period: '61~85일차 (5월 중순~)', caption: '감자꽃이 피고 땅속 알감자가 무럭무럭 굵어져요.' },
+5: { title: '5단계 · 수확기 🥔', period: '86~100일차 (6월 초~중순)', caption: '100일의 기다림 끝! 포슬포슬한 햇감자를 만날 시간이에요.' }
+};
+
+const GAMES_META = [
+{ id: 'D', reqStage: 1, icon: '🌦️', name: '오늘의 기상 캐스터', desc: '날씨 예보에 맞는 농사 카드를 선택해요.', points: 20 },
+{ id: 'A', reqStage: 2, icon: '🕳️', name: '비닐 구멍 뚫기', desc: '볼록 솟은 감자순 6개를 꺼내주세요.', points: 15 },
+{ id: 'B', reqStage: 3, icon: '🌿', name: '감자순 솎아주기', desc: '가느다란 곁순을 뽑아 주순을 키워요.', points: 15 },
+{ id: 'C', reqStage: 4, icon: '🌱', name: '고랑 잡초 뽑기', desc: '감자 주변 잡초 8개를 제거해 양분을 지켜요.', points: 15 },
+{ id: 'E', reqStage: 5, icon: '🥔', name: '강화 알감자 캐기', desc: '흙더미를 파서 숨어 있는 알감자 5개를 수확해요.', points: 30, fullSpan: true }
+];
+
+const WEATHER_QUIZZES = [
+{
+forecast: '내일 강화군에 촉촉한 봄비가 내릴 예정입니다.',
+question: '씨감자가 습기에 물러지지 않도록 오늘 가장 먼저 해야 할 일은?',
+options: [
+{ icon: '🚜', text: '물길(배수로) 정비하기', correct: true },
+{ icon: '🚿', text: '스프링클러 물주기', correct: false },
+{ icon: '🧺', text: '지금 바로 수확하기', correct: false }
+ ],
+explanation: '감자는 과습에 약해 비 예보 전 배수로를 정비해 물이 잘 빠지게 해야 합니다.'
+},
+{
+forecast: '오늘 밤 기온이 영하로 뚝 떨어져 꽃샘추위 서리가 예보됐어요!',
+question: '갓 올라온 어린 감자순이 냉해를 입지 않게 보호하려면?',
+options: [
+{ icon: '⛺', text: '부직포·비닐 덮어주기', correct: true },
+{ icon: '✂️', text: '잎을 미리 다 잘라주기', correct: false },
+{ icon: '🧊', text: '차가운 물 뿌려주기', correct: false }
+ ],
+explanation: '3~4월 갑작스러운 늦서리는 어린 순을 얼게 하므로 부직포나 비닐로 보온해주어야 합니다.'
+},
+{
+forecast: '이번 주 내내 맑고 건조한 봄바람이 불 예정입니다.',
+question: '파종 직후 흙의 수분과 지온을 지켜주기 위해 밭에 씌우는 것은?',
+options: [
+{ icon: '🖤', text: '비닐 멀칭 덮기', correct: true },
+{ icon: '🪨', text: '자갈돌 깔아두기', correct: false },
+{ icon: '⛱️', text: '큰 파라솔 펴두기', correct: false }
+ ],
+explanation: '비닐 멀칭은 봄철 땅의 온도를 높여 싹을 빨리 틔우고 수분 증발과 잡초를 막아줍니다.'
+},
+{
+forecast: '화창한 봄날씨! 씨감자를 밭에 심기 딱 좋은 날입니다.',
+question: '큰 씨감자를 잘라서 심을 때 썩지 않게 하기 위해 꼭 필요한 과정은?',
+options: [
+{ icon: '☀️', text: '그늘에서 절단면 말리기', correct: true },
+{ icon: '💧', text: '물에 푹 담가두기', correct: false },
+{ icon: '❄️', text: '냉동실에 얼렸다 심기', correct: false }
+ ],
+explanation: '자른 씨감자는 바람이 잘 통하는 그늘에서 2~3일 말려 코르크층을 만들어야 흙 속에서 썩지 않습니다.'
+},
+{
+forecast: '강화도 해풍이 선선하게 불고 일교차가 큰 5월 날씨입니다.',
+question: '낮에는 따뜻하고 밤에는 서늘한 큰 일교차가 감자에게 주는 영향은?',
+options: [
+{ icon: '🥔', text: '전분이 쌓여 포슬포슬해짐', correct: true },
+{ icon: '🥀', text: '감자가 모두 시들어버림', correct: false },
+{ icon: '🌶️', text: '감자 맛이 매워짐', correct: false }
+ ],
+explanation: '낮에 광합성으로 만든 영양분이 서늘한 밤에 뿌리로 이동해 저장되므로 포슬포슬 맛있는 감자가 됩니다.'
+},
+{
+forecast: '수확을 일주일 앞두고 장맛비 소식이 들려옵니다.',
+question: '수확 직전 밭에 물이 고이면 생기는 가장 큰 문제는 무엇일까요?',
+options: [
+{ icon: '🫧', text: '감자가 썩고 저장성이 떨어짐', correct: true },
+{ icon: '🍉', text: '감자가 수박만큼 커짐', correct: false },
+{ icon: '🎨', text: '감자 껍질이 파래짐', correct: false }
+ ],
+explanation: '수확기에는 토양이 약간 건조해야 껍질이 단단해지고 썩지 않아 오래 보관할 수 있습니다.'
+}
+];
+
+const $` = id => document.getElementById(id);
+const today = () => new Date().toLocaleDateString('ko-KR');
+const get = (key, fallback) => {
+try {
+const v = localStorage.getItem(key);
+return v === null ? fallback : JSON.parse(v);
+} catch(e) { return fallback; }
+};
+const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+let nickname = get('potato_name', '');
+let score = get('potato_score', 0);
+let diaries = get('potato_diaries', []);
+let completedGames = get('potato_completed', {});
+let gameTimer = null;
+let gameState = {};
+
+function calcDay() {
+const start = new Date(FARM_CONFIG.farmStartDate + 'T00:00:00').getTime();
+if (isNaN(start)) return 1;
+const diff = Math.floor((Date.now() - start) / 86400000) + 1;
+return Math.min(100, Math.max(1, diff));
+}
+
+function toast(message) {
+$('toast').textContent = message; $('toast').classList.add('show');
+setTimeout(() => `$('toast').classList.remove('show'), 2500);
+}
+
+function addPoints(n) {
+score += n;
+save('potato_score', score);
+$`('score').textContent = score;
+}
+
+function claimGameReward(gameId, points) {
+const alreadyDone = !!completedGames[gameId];
+if (!alreadyDone) {
+completedGames[gameId] = true;
+save('potato_completed', completedGames);
+addPoints(points);
+renderGames();
+renderStampCount();
+return <b&gt;(+${points}P 획득 · 밭일 완료 도장 쾅! ✅)</b>; } else { return<span style="color:#7d6e58">(이미 완료 도장을 받은 밭일이에요 · 연습 완료 😊)</span>`;
+}
+}
+
+function showModal(html) {
+('modal').classList.add('show');
+}
+function closeModal() {
+clearInterval(gameTimer);
+latex
+('modal').classList.remove('show'); } 
+
+('modal').addEventListener('click', e => {
+if(e.target === $`('modal')) closeModal();
+});
+
+function escapeText(s) {
+return String(s).replace(/[&<>"']/g, c => ({
+'&':'&','<':'<','>':'>','"':'"',"'":'''
+})[c]);
+}
+
+function editNickname() {
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;반가워요, 농부님! 🌷&lt;/div&gt; &lt;p class="modal-desc"&gt;100일 동안 함께 가꿀 나만의 감자밭 팻말 이름을 정해주세요.&lt;/p&gt; &lt;input class="nickname-input" id="nameInput" maxlength="12" placeholder="예: 강화감자, 포슬이네" value="${escapeText(nickname)}">
+<button class="primary" onclick="saveName()">농장 입장하기 🌱</button>
+); } function saveName() { const value = $('nameInput').value.trim();
+if(!value) return toast('농부 닉네임을 입력해주세요!');
+nickname = value.slice(0,12);
+save('potato_name', nickname);
+render();
+closeModal();
+toast('100일 감자 농장에 오신 걸 환영합니다! 🌱');
+}
+
+function plantSVG(stage) {
+const plants = {
+1:<ellipse cx="105" cy="165" rx="40" ry="11" fill="#9b7044"/&gt; &lt;path d="M105 165 Q105 145 105 134" stroke="#638b4c" stroke-width="5" fill="none"/&gt; &lt;path d="M105 143 Q80 126 74 144 Q91 155 105 143" fill="#82a957"/&gt; &lt;path d="M105 143 Q129 122 140 143 Q122 157 105 143" fill="#91b968"/>,
+2:<path d="M105 165 Q105 115 105 77" stroke="#59864b" stroke-width="6" fill="none"/&gt; &lt;path d="M105 135 Q65 100 54 126 Q72 148 105 135" fill="#7cae59"/&gt; &lt;path d="M105 116 Q144 81 157 109 Q140 134 105 116" fill="#88b865"/&gt; &lt;path d="M105 94 Q78 65 71 88 Q84 108 105 94" fill="#a3c975"/&gt; &lt;path d="M105 80 Q128 48 143 73 Q130 94 105 80" fill="#80ad55"/>,
+3:<path d="M105 165 Q100 100 104 65 M104 130 Q65 82 55 105 M105 125 Q150 72 162 100 M104 90 Q75 48 68 72" stroke="#588347" stroke-width="6" fill="none" stroke-linecap="round"/&gt; &lt;g fill="#80b45c"&gt; &lt;ellipse cx="62" cy="102" rx="27" ry="13" transform="rotate(25 62 102)"/&gt; &lt;ellipse cx="151" cy="99" rx="27" ry="13" transform="rotate(-25 151 99)"/&gt; &lt;ellipse cx="78" cy="70" rx="23" ry="12" transform="rotate(30 78 70)"/&gt; &lt;ellipse cx="132" cy="70" rx="25" ry="13" transform="rotate(-30 132 70)"/&gt; &lt;ellipse cx="102" cy="54" rx="21" ry="13"/&gt; &lt;/g>,
+4:<path d="M105 165 L105 55 M105 125 L62 83 M105 125 L154 78 M105 95 L78 46 M105 91 L135 40" stroke="#548448" stroke-width="6" fill="none" stroke-linecap="round"/&gt; &lt;g fill="#82b65c"&gt; &lt;ellipse cx="61" cy="83" rx="28" ry="14" transform="rotate(25 61 83)"/&gt; &lt;ellipse cx="154" cy="78" rx="28" ry="14" transform="rotate(-25 154 78)"/&gt; &lt;ellipse cx="78" cy="46" rx="26" ry="13"/&gt; &lt;ellipse cx="135" cy="40" rx="27" ry="13"/&gt; &lt;/g&gt; &lt;g fill="#ffffff"&gt;&lt;circle cx="105" cy="42" r="9"/&gt;&lt;circle cx="96" cy="42" r="7"/&gt;&lt;circle cx="114" cy="42" r="7"/&gt;&lt;circle cx="105" cy="33" r="7"/&gt;&lt;/g&gt; &lt;circle cx="105" cy="40" r="4" fill="#ffcf56"/>,
+5:<path d="M105 160 L105 85 M105 110 L65 70 M105 110 L148 65" stroke="#688d4a" stroke-width="6" fill="none"/&gt; &lt;g fill="#83ae5b"&gt;&lt;ellipse cx="65" cy="70" rx="25" ry="13"/&gt;&lt;ellipse cx="148" cy="65" rx="25" ry="13"/&gt;&lt;/g&gt; &lt;g fill="#d9b36e" stroke="#b78a49" stroke-width="2"&gt; &lt;ellipse cx="76" cy="157" rx="22" ry="15"/&gt;&lt;ellipse cx="119" cy="165" rx="23" ry="16"/&gt;&lt;ellipse cx="151" cy="150" rx="19" ry="13"/&gt; &lt;/g>
+};
+return <svg viewBox="0 0 210 180" xmlns="http://w3.org"&gt;${plants[stage] || plants[1]}</svg>`;
+}
+
+function getCompletedCount() {
+return Object.keys(completedGames).filter(k => completedGames[k]).length;
+}
+
+function renderStampCount() {
+{getCompletedCount()}/5`;
+}
+
+function renderGames() {
+const cur = FARM_CONFIG.currentStage;
+$`('gameGrid').innerHTML = GAMES_META.map(g => {
+const isUnlocked = cur >= g.reqStage;
+const isCurrent = cur === g.reqStage;
+const isDone = !!completedGames[g.id];
+
+let badge = '';
+if (!isUnlocked) badge = <span class="game-badge badge-lock"&gt;🔒${g.reqStage}단계 오픈</span>; else if (isDone) badge =<span class="game-badge badge-done">✅ 밭일 완료</span>; else if (isCurrent) badge =<span class="game-badge badge-now">이번 단계 (+{g.points}P)</span>`;
+
+return &lt;button class="game-card ${isCurrent && !isDone ? 'current' : ''} ${isDone ? 'completed' : ''} ${!isUnlocked ? 'locked' : ''} ${g.fullSpan ? 'full-span' : ''}" onclick="handleGameClick('${g.id}', ${g.reqStage})"&gt; ${badge}
+<span class="game-icon">${g.icon}&lt;/span&gt; &lt;div&gt; &lt;span class="game-name"&gt;${g.name}</span>
+<span class="game-desc">${g.desc}&lt;/span&gt; &lt;/div&gt; &lt;/button&gt;;
+}).join('');
+}
+
+function handleGameClick(id, reqStage) {
+if (FARM_CONFIG.currentStage < reqStage) {
+return toast(실제 감자가 '${STAGES[reqStage].title}'에 도달하면 열립니다! 🌱`);
+}
+startGame(id);
+}
+
+function render() {
+const day = calcDay();
+const stage = FARM_CONFIG.currentStage;
+const stageInfo = STAGES[stage] || STAGES[1];
+
+$('nickname').textContent = nickname || '농부님'; $('signName').textContent = nickname ? nickname + ' 밭' : '우리집 감자밭';
+$('score').textContent = score; $('dayText').textContent = D+${day}일차; $('remainText').textContent = day >= 100 ? '수확할 시간이에요! 🎉' : 수확까지 D-${100-day}; $('stageTitle').textContent = stageInfo.title;
+$('stagePeriod').textContent = stageInfo.period; $('weatherText').textContent = FARM_CONFIG.weatherText;
+$('plant').innerHTML = plantSVG(stage); $('farmCaption').textContent = stageInfo.caption;
+$('progressText').textContent =('progressFill').style.width = day + '%';
+$`('todayLabel').textContent = today() + '의 기록';
+
+renderStampCount();
+renderGames();
+renderDiaries();
+}
+
+/* 100일 수확 인증서 모달 */
+function openCertificate() {
+const name = nickname || '이름 없는 농부';
+const stamps = getCompletedCount();
+const isHarvested = FARM_CONFIG.currentStage === 5 && completedGames['E'];
+const statusLabel = isHarvested ? '🎉 2026 강화 햇감자 수확 완주!' : '🌱 100일 감자 농사 진행 중';
+
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="cert-card"&gt; &lt;div class="cert-tag"&gt;GANGHWA 100-DAY POTATO FARM&lt;/div&gt; &lt;div class="cert-head"&gt;🥔 강화 햇감자 농사 인증서&lt;/div&gt; &lt;div class="cert-sub"&gt;${statusLabel}</div>
+<p style="font-size:13px;line-height:1.6;margin:8px 0">
+<b>{stamps} / 5개</b></div>
+<div class="cert-stat"><span>누적 포인트</span><b>{diaries.length}편</b></div>
+</div>
+<div class="cert-stamp">강화<br>감자밭<br>인증</div>
+</div>
+<button class="primary" onclick="copyCertText()">인증 기록 복사하기 (댓글·SNS 공유) 📋</button>
+<button class="secondary" onclick="closeModal()">닫기</button>
+`);
+}
+
+function copyCertText() {
+const name = nickname || '농부';
+const stamps = getCompletedCount();
+const text = [🥔 강화 100일 감자농장 인증]\n· 농부명: ${name}\n· 밭일 도장: ${stamps}/5개 완료\n· 누적 포인트: ${score}P (일기 ${diaries.length}편)\n강화도 햇감자 수확을 함께 기다리고 있어요! 🌱;
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => toast('인증 기록이 복사되었습니다! 원하는 곳에 붙여넣기 하세요 📋'));
+} else {
+toast('인증 화면을 캡처해서 공유해 주세요! 📸');
+}
+}
+
+function showResult(html) {
+const res = $('gameResult'); if(!res) return; res.innerHTML = html +<br><button class="primary" style="margin-top:10px" onclick="closeModal()">밭으로 돌아가기</button>`;
+res.classList.add('show');
+}
+
+function startGame(type) {
+clearInterval(gameTimer);
+if(type === 'A') gameA();
+if(type === 'B') gameB();
+if(type === 'C') gameC();
+if(type === 'D') gameD();
+if(type === 'E') gameE();
+}
+
+function gameD() {
+const q = WEATHER_QUIZZES[Math.floor(Math.random() * WEATHER_QUIZZES.length)];
+const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+gameState = { finished: false, quiz: q };
+
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;🌦️ 오늘의 기상 캐스터&lt;/div&gt; &lt;p class="modal-desc"&gt;일기예보: &lt;b&gt;"${escapeText(q.forecast)}"</b><br>{shuffledOptions.map(opt => &lt;button class="choice" onclick="pickCard(this, ${opt.correct})">
+<span>${opt.icon}&lt;/span&gt;${escapeText(opt.text)}
+</button>
+).join('')} &lt;/div&gt; &lt;/div&gt; &lt;div class="result" id="gameResult"&gt;&lt;/div&gt;);
+}
+function pickCard(el, correct) {
+if(gameState.finished) return;
+gameState.finished = true;
+el.classList.add('selected');
+const exp = escapeText(gameState.quiz.explanation);
+
+if(correct) {
+const rewardMsg = claimGameReward('D', 20);
+showResult(정답입니다!${exp} ☔<br>latex
+{rewardMsg}`); } else { showResult(`아쉬워요! 
+
+{exp}<br><button class="primary" style="margin-top:8px;background:#b87b36" onclick="gameD()">다른 문제로 다시 도전하기 🔄</button>`);
+}
+}
+
+function gameA() {
+gameState = {done:0,time:20,finished:false};
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;🕳️ 비닐 구멍 뚫어 순 꺼내기&lt;/div&gt; &lt;p class="modal-desc"&gt;비닐 속에서 싹이 솟아올랐어요. 20초 안에 볼록한 6곳을 눌러 숨통을 틔워주세요!&lt;/p&gt; &lt;div class="play-area"&gt; &lt;div class="play-info"&gt;&lt;span&gt;🌱 꺼낸 감자순 &lt;b id="doneCount"&gt;0/6&lt;/b&gt;&lt;/span&gt;&lt;span&gt;⏱ &lt;b id="timeCount"&gt;20&lt;/b&gt;초&lt;/span&gt;&lt;/div&gt; &lt;div class="holes" id="holes"&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class="result" id="gameResult"&gt;&lt;/div&gt;);
+{i}" onclick="hitHole(latex
+{i})"&gt;⛰️&lt;/button&gt; `).join(''); gameTimer = setInterval(() =&gt; { gameState.time--; if(
+
+('timeCount')) latex
+('timeCount').textContent = gameState.time; if(gameState.time &lt;= 0) { clearInterval(gameTimer); finishA(false); } },1000); } function hitHole(i) { if(!gameState || gameState.finished) return; const el = 
+
+('hole'+i);
+if(!el || el.classList.contains('done')) return;
+el.classList.add('done');
+el.textContent = '🌱';
+gameState.done++;
+latex
+('doneCount').textContent = gameState.done + '/6'; if(gameState.done === 6) finishA(true); } function finishA(success) { gameState.finished = true; clearInterval(gameTimer); if(success) { const rewardMsg = claimGameReward('A', 15); showResult(`비닐 속 감자순이 시원한 강화도 바닷바람을 맞았습니다! 🌱&lt;br&gt;
+
+{rewardMsg}`);
+} else {
+showResult('시간이 다 되었어요! 다시 한 번 감자순을 꺼내볼까요? 😊');
+}
+}
+
+function gameB() {
+gameState = {removed:0,finished:false};
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;🌿 튼튼한 주순 남기기&lt;/div&gt; &lt;p class="modal-desc"&gt;줄기가 너무 많으면 감자 알이 작아져요. 가느다란 곁순 3개만 뽑고 굵은 주순 2개를 남겨주세요!&lt;/p&gt; &lt;div class="play-area"&gt; &lt;div class="play-info"&gt;&lt;span&gt;남은 곁순&lt;/span&gt;&lt;span id="thinCount"&gt;3개&lt;/span&gt;&lt;/div&gt; &lt;div class="shoot-area" id="shootArea"&gt; &lt;button class="stem thin" onclick="removeStem(this)" aria-label="곁순 1"&gt;&lt;/button&gt; &lt;button class="stem" onclick="strongStem()" aria-label="튼튼한 줄기 1"&gt;&lt;/button&gt; &lt;button class="stem thin" onclick="removeStem(this)" aria-label="곁순 2"&gt;&lt;/button&gt; &lt;button class="stem" onclick="strongStem()" aria-label="튼튼한 줄기 2"&gt;&lt;/button&gt; &lt;button class="stem thin" onclick="removeStem(this)" aria-label="곁순 3"&gt;&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="result" id="gameResult"&gt;&lt;/div&gt;);
+}
+function removeStem(el) {
+if(gameState.finished || el.classList.contains('removed')) return;
+el.classList.add('removed');
+gameState.removed++;
+latex
+('thinCount').textContent = (3 - gameState.removed) + '개'; if(gameState.removed === 3) { gameState.finished = true; const rewardMsg = claimGameReward('B', 15); showResult(`영양분이 굵은 주순으로 집중되어 큼직한 감자가 열릴 거예요! 🌿&lt;br&gt;
+
+{rewardMsg}`);
+}
+}
+function strongStem() {
+if(gameState.finished) return;
+toast('잠깐만요! 그건 튼튼한 주순이에요. 가느다란 곁순을 뽑아주세요! 🌱');
+}
+
+function gameC() {
+gameState = {removed:0,finished:false};
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;🌱 고랑 잡초 뽑기&lt;/div&gt; &lt;p class="modal-desc"&gt;땅속 알감자가 굵어지는 시기예요. 양분을 빼앗는 잡초 8개를 모두 뽑아주세요!&lt;/p&gt; &lt;div class="play-area"&gt; &lt;div class="play-info"&gt;&lt;span&gt;뽑은 잡초&lt;/span&gt;&lt;span id="weedCount"&gt;0 / 8개&lt;/span&gt;&lt;/div&gt; &lt;div class="weeds" id="weeds"&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class="result" id="gameResult"&gt;&lt;/div&gt;);
+latex
+('weeds').innerHTML = Array.from({length:8},()=>` &lt;button class="weed" onclick="pullWeed(this)"&gt;🌿&lt;/button&gt; `).join(''); } function pullWeed(el) { if(gameState.finished || el.classList.contains('removed')) return; el.classList.add('removed'); gameState.removed++; 
+
+('weedCount').textContent = gameState.removed + ' / 8개';
+if(gameState.removed === 8) {
+gameState.finished = true;
+const rewardMsg = claimGameReward('C', 15);
+showResult(고랑이 깨끗해져서 통풍과 영양 공급이 한결 좋아졌어요! ✨&lt;br&gt;${rewardMsg}`);
+}
+}
+
+function gameE() {
+const cells = [true, true, true, true, true, false, false, false, false]
+.sort(() => Math.random() - 0.5);
+gameState = { found: 0, finished: false, cells };
+
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;🥔 강화 햇감자 수확하기&lt;/div&gt; &lt;p class="modal-desc"&gt;100일 동안 정성껏 키운 밭에서 흙더미를 파내 알감자 5개를 모두 수확해보세요!&lt;/p&gt; &lt;div class="play-area"&gt; &lt;div class="play-info"&gt;&lt;span&gt;수확한 감자&lt;/span&gt;&lt;span id="harvestCount"&gt;0 / 5개&lt;/span&gt;&lt;/div&gt; &lt;div class="soil-grid" id="soilGrid"&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class="result" id="gameResult"&gt;&lt;/div&gt;);
+
+$('soilGrid').innerHTML = cells.map((_, i) =&gt;
+<button class="soil-cell" id="soil{i})">🟤</button>
+).join(''); } function digSoil(i) { if(gameState.finished) return; const el = $('soil' + i);
+if(!el || el.dataset.dug) return;
+el.dataset.dug = '1';
+
+if(gameState.cells[i]) {
+el.classList.add('dug-potato');
+el.textContent = '🥔';
+gameState.found++;
+$('harvestCount').textContent =latex
+{gameState.found} / 5개`; if(gameState.found === 5) { gameState.finished = true; const rewardMsg = claimGameReward('E', 30); showResult(`축하합니다! 포슬포슬 잘 여문 강화도 햇감자 5개를 모두 수확했어요! 🎉&lt;br&gt;
+
+{rewardMsg}`);
+}
+} else {
+el.classList.add('dug-empty');
+el.textContent = '흙';
+}
+}
+
+function openGallery() {
+const items = FARM_CONFIG.photos.map(p => &lt;div class="gallery-item"&gt; &lt;div class="gallery-img"&gt; ${p.photoUrl ? <img src="${escapeText(p.photoUrl)}" alt="latex
+{escapeText(p.title)}">` : p.emoji} &lt;/div&gt; &lt;p&gt;&lt;b&gt;
+
+{escapeText(p.title)}</b><br>${escapeText(p.desc)}&lt;/p&gt; &lt;/div&gt;).join('');
+
+showModal(&lt;button class="close" onclick="closeModal()"&gt;×&lt;/button&gt; &lt;div class="modal-title"&gt;📷 실제 강화도 감자밭 사진첩&lt;/div&gt; &lt;p class="modal-desc"&gt;실제 밭에서 촬영한 생육 기록이 이곳에 업데이트됩니다.&lt;/p&gt;${items}
+`);
+}
+
+function saveDiary() {
+const input = latex
+('diaryInput'); const text = input.value.trim(); if(!text) return toast('오늘의 한 줄 일기를 적어주세요! ✏️'); const day = calcDay(); diaries.unshift({date: `
+
+{today()} (D+${day}일차), text});
+diaries = diaries.slice(0, 30);
+save('potato_diaries', diaries);
+input.value = '';
+addPoints(10);
+renderDiaries();
+toast('농사 일기가 저장되었습니다! (+10P) 💌');
+}
+
+function renderDiaries() {
+const list = $('diaryList'); if(!diaries.length) { list.innerHTML =<p class="subtitle" style="margin-top:12px;text-align:center">아직 작성된 일기가 없습니다. 첫 기록을 남겨보세요!</p>; return; } list.innerHTML = diaries.map(d =&gt;
+<div class="diary-item">
+<div class="diary-date">{escapeText(d.text)}</div>
+</div>
+`).join('');
+}
+
+if(!nickname) editNickname();
+render();
+</script>
+</body>
+</html>
