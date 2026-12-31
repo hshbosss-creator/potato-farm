@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>100일 감자 농장 - 1~2월 가상 씨감자 육묘장</title>
+<style>
+:root {
+--bg-color: #f6f4ef;
+--card-bg: #ffffff;
+--primary: #4a7c59;
+--primary-dark: #365c41;
+--accent: #d97706;
+--accent-light: #fef3c7;
+--text-main: #1f2937;
+--text-sub: #4b5563;
+--border: #e5e7eb;
+} 
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+} 
+
+body {
+background-color: var(--bg-color);
+color: var(--text-main);
+line-height: 1.5;
+padding-bottom: 40px;
+} 
+
+/* 상단 3초 요약 배너 */
+.top-banner {
+position: sticky;
+top: 0;
+z-index: 50;
+background-color: var(--primary-dark);
+color: #ffffff;
+padding: 10px 16px;
+font-size: 13px;
+text-align: center;
+box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+} 
+
+.top-banner span {
+flex: 1;
+text-align: left;
+font-weight: 500;
+} 
+
+.top-banner button {
+background: rgba(255,255,255,0.2);
+border: 1px solid rgba(255,255,255,0.4);
+color: #fff;
+padding: 4px 10px;
+border-radius: 12px;
+font-size: 11px;
+cursor: pointer;
+white-space: nowrap;
+} 
+
+.container {
+max-width: 480px;
+margin: 0 auto;
+padding: 16px;
+} 
+
+.header {
+text-align: center;
+margin-bottom: 16px;
+} 
+
+.header .badge {
+display: inline-block;
+background-color: #e8f5e9;
+color: var(--primary-dark);
+font-size: 12px;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 20px;
+margin-bottom: 6px;
+} 
+
+.header h1 {
+font-size: 20px;
+font-weight: 800;
+color: #111827;
+} 
+
+.header p {
+font-size: 13px;
+color: var(--text-sub);
+margin-top: 4px;
+} 
+
+.card {
+background: var(--card-bg);
+border-radius: 16px;
+padding: 18px;
+margin-bottom: 14px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+border: 1px solid var(--border);
+} 
+
+.card-title {
+font-size: 15px;
+font-weight: 700;
+margin-bottom: 12px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+} 
+
+/* 상태창 및 건강도 게이지 */
+.potato-visual {
+background: #faf8f5;
+border-radius: 12px;
+padding: 20px;
+text-align: center;
+margin-bottom: 14px;
+border: 1px dashed #d1d5db;
+} 
+
+.potato-emoji {
+font-size: 54px;
+display: block;
+margin-bottom: 8px;
+transition: transform 0.3s ease;
+} 
+
+.stage-label {
+font-size: 15px;
+font-weight: 700;
+color: var(--primary-dark);
+} 
+
+.stage-desc {
+font-size: 12px;
+color: var(--text-sub);
+margin-top: 4px;
+} 
+
+.progress-wrap {
+margin-top: 12px;
+} 
+
+.progress-header {
+display: flex;
+justify-content: space-between;
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 6px;
+} 
+
+.progress-bar-bg {
+width: 100%;
+height: 12px;
+background: #e5e7eb;
+border-radius: 10px;
+overflow: hidden;
+} 
+
+.progress-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, #689f38, #4a7c59);
+width: 0%;
+transition: width 0.4s ease;
+} 
+
+/* 6월 수확 보상 리스트 */
+.reward-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+} 
+
+.reward-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 10px 12px;
+border-radius: 10px;
+background: #f9fafb;
+border: 1px solid #e5e7eb;
+font-size: 13px;
+color: #6b7280;
+} 
+
+.reward-item.unlocked {
+background: #ecfdf5;
+border-color: #6ee7b7;
+color: #065f46;
+font-weight: 600;
+} 
+
+.reward-tag {
+font-size: 11px;
+padding: 2px 8px;
+border-radius: 10px;
+background: #e5e7eb;
+color: #374151;
+white-space: nowrap;
+margin-left: 8px;
+} 
+
+.reward-item.unlocked .reward-tag {
+background: #10b981;
+color: #ffffff;
+} 
+
+/* 미션 컨트롤 */
+.slider-group {
+margin-bottom: 16px;
+} 
+
+.slider-label {
+display: flex;
+justify-content: space-between;
+font-size: 13px;
+font-weight: 600;
+margin-bottom: 6px;
+} 
+
+.optimal-hint {
+font-size: 11px;
+color: var(--primary);
+font-weight: 700;
+} 
+
+input[type="range"] {
+width: 100%;
+accent-color: var(--primary);
+height: 6px;
+cursor: pointer;
+} 
+
+.eye-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+margin-bottom: 14px;
+} 
+
+.eye-btn {
+padding: 12px 6px;
+border-radius: 10px;
+border: 1.5px solid #d1d5db;
+background: #ffffff;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+text-align: center;
+transition: all 0.2s;
+} 
+
+.eye-btn.selected {
+border-color: var(--primary);
+background: #e8f5e9;
+color: var(--primary-dark);
+} 
+
+.disinfect-btn {
+width: 100%;
+padding: 10px;
+border-radius: 10px;
+border: 1.5px dashed var(--accent);
+background: var(--accent-light);
+color: #92400e;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+margin-bottom: 14px;
+} 
+
+.disinfect-btn.done {
+border-style: solid;
+border-color: #10b981;
+background: #d1fae5;
+color: #065f46;
+} 
+
+.action-btn {
+width: 100%;
+padding: 14px;
+border-radius: 12px;
+border: none;
+background: var(--primary);
+color: #ffffff;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+box-shadow: 0 4px 10px rgba(74, 124, 89, 0.25);
+} 
+
+.action-btn:active {
+transform: scale(0.98);
+} 
+
+.tip-box {
+background: #fffbeb;
+border-left: 4px solid #f59e0b;
+padding: 12px;
+border-radius: 8px;
+font-size: 12px;
+color: #78350f;
+margin-top: 12px;
+} 
+
+.footer-tools {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 20px;
+font-size: 12px;
+color: #6b7280;
+} 
+
+.reset-btn {
+background: none;
+border: 1px solid #d1d5db;
+padding: 6px 12px;
+border-radius: 8px;
+color: #6b7280;
+font-size: 12px;
+cursor: pointer;
+} 
+
+/* 온보딩 모달 */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.6);
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+} 
+
+.modal-overlay.hidden {
+display: none;
+} 
+
+.modal-box {
+background: #ffffff;
+border-radius: 20px;
+max-width: 400px;
+width: 100%;
+padding: 24px 20px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+} 
+
+.modal-title {
+font-size: 18px;
+font-weight: 800;
+text-align: center;
+margin-bottom: 16px;
+color: var(--primary-dark);
+} 
+
+.step-item {
+display: flex;
+gap: 12px;
+margin-bottom: 14px;
+align-items: flex-start;
+} 
+
+.step-num {
+background: var(--primary);
+color: #fff;
+width: 24px;
+height: 24px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 12px;
+font-weight: 700;
+flex-shrink: 0;
+margin-top: 2px;
+} 
+
+.step-text h4 {
+font-size: 14px;
+font-weight: 700;
+margin-bottom: 2px;
+} 
+
+.step-text p {
+font-size: 12px;
+color: var(--text-sub);
+} 
+
+.fee-notice {
+background: #f3f4f6;
+padding: 10px 12px;
+border-radius: 10px;
+font-size: 12px;
+color: #374151;
+margin-bottom: 12px;
+text-align: center;
+font-weight: 600;
+} 
+
+.modal-close-btn {
+width: 100%;
+padding: 13px;
+background: var(--primary);
+color: #fff;
+border: none;
+border-radius: 12px;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+}
+</style>
+</head>
+<body> 
+
+<!-- 상단 3초 요약 배너 -->
+<div class="top-banner">
+<span>🌱 초기 멤버(3만 원) 참여 시, 1~2월 싹 틔우기 후 6월에 진짜 햇감자 5kg을 보내드려요!</span>
+<button onclick="openModal()">안내 보기</button>
+</div> 
+
+<div class="container">
+<div class="header">
+<div class="badge">100일 감자 농장 · 사전 육묘장</div>
+<h1>내 씨감자 싹 틔우기</h1>
+<p>주 1~2회만 들러도 충분해요! 1회 돌봄당 건강도 +15%</p>
+</div> 
+
+<!-- 현재 씨감자 상태 카드 -->
+<div class="card">
+<div class="card-title">
+<span>현재 육묘장 상태</span>
+<span style="font-size:12px; color:#4a7c59;" id="session-count">누적 돌봄: 0회</span>
+</div> 
+
+<div class="potato-visual">
+<span class="potato-emoji" id="potato-emoji">🥔</span>
+<div class="stage-label" id="stage-label">휴면기 씨감자 (준비 단계)</div>
+<div class="stage-desc" id="stage-desc">빛과 온도를 맞추고 튼튼한 눈을 골라 첫 싹을 깨워주세요.</div>
+</div> 
+
+<div class="progress-wrap">
+<div class="progress-header">
+<span>씨감자 싹 건강도</span>
+<span id="health-percent" style="color:var(--primary);">0%</span>
+</div>
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progress-fill"></div>
+</div>
+</div>
+</div> 
+
+<!-- 6월 실제 수확 보상 해금 현황 -->
+<div class="card">
+<div class="card-title">
+<span>🎁 6월 실제 햇감자 수확 혜택</span>
+</div>
+<div class="reward-list">
+<div class="reward-item unlocked" id="reward-1">
+<span>1. 초기 멤버(3만 원) 6월 햇감자 5kg 택배 배송</span>
+<span class="reward-tag">기본 포함</span>
+</div>
+<div class="reward-item" id="reward-2">
+<span>2. 수확 포장 시 '알감자 덤' 한 봉지 추가</span>
+<span class="reward-tag" id="tag-2">건강도 45% 해금</span>
+</div>
+<div class="reward-item" id="reward-3">
+<span>3. 왕특/특상 크기 감자 우선 선별 업그레이드</span>
+<span class="reward-tag" id="tag-3">건강도 90% 해금</span>
+</div>
+</div>
+</div> 
+
+<!-- 오늘의 육묘장 미션 카드 -->
+<div class="card">
+<div class="card-title">
+<span>🛠️ 오늘의 육묘장 돌봄 미션</span>
+</div> 
+
+<!-- 미션 1: 채광 및 온도 -->
+<div class="slider-group">
+<div class="slider-label">
+<span>☀️ 채광 조절: <strong id="light-val">50%</strong></span>
+<span class="optimal-hint">적정: 60~80%</span>
+</div>
+<input type="range" id="light-slider" min="0" max="100" value="50" oninput="updateSliders()" />
+</div> 
+
+<div class="slider-group">
+<div class="slider-label">
+<span>🌡️ 육묘장 온도: <strong id="temp-val">12°C</strong></span>
+<span class="optimal-hint">적정: 15~20°C</span>
+</div>
+<input type="range" id="temp-slider" min="5" max="30" value="12" oninput="updateSliders()" />
+</div> 
+
+<!-- 미션 2: 튼튼한 눈 고르기 -->
+<div style="font-size:13px; font-weight:600; margin-bottom:6px;">
+🌱 튼튼한 씨감자 눈 2개 선택하기 (<span id="selected-eyes-count">0</span>/2)
+</div>
+<div class="eye-grid" id="eye-grid">
+<button class="eye-btn" onclick="toggleEye(this)">눈 A (통통함)</button>
+<button class="eye-btn" onclick="toggleEye(this)">눈 B (보랏빛)</button>
+<button class="eye-btn" onclick="toggleEye(this)">눈 C (가는 편)</button>
+<button class="eye-btn" onclick="toggleEye(this)">눈 D (건강함)</button>
+<button class="eye-btn" onclick="toggleEye(this)">눈 E (작은 눈)</button>
+<button class="eye-btn" onclick="toggleEye(this)">눈 F (탄탄함)</button>
+</div> 
+
+<!-- 미션 3: 병해 예방 소독 -->
+<button class="disinfect-btn" id="disinfect-btn" onclick="toggleDisinfect()">
+✨ 터치해서 씨감자 겉면 병해 예방 소독하기
+</button> 
+
+<!-- 완료 버튼 -->
+<button class="action-btn" onclick="completeCare()">
+오늘의 돌봄 완료하기 (건강도 +15%)
+</button> 
+
+<div class="tip-box" id="farmer-tip">
+<strong>👨‍🌾 농부의 한 줄 팁:</strong> 실제 감자 농사에서도 1~2월에 햇빛(산광최아)을 쬐어 굵고 보랏빛이 도는 싹을 틔워야 3월 파종 후 병에 강하게 자랍니다!
+</div>
+</div> 
+
+<div class="footer-tools">
+<span>💾 진행 기록은 이 기기에 자동 저장됩니다.</span>
+<button class="reset-btn" onclick="resetProgress()">테스트 초기화</button>
+</div>
+</div> 
+
+<!-- 처음 시작하기 3단계 안내 모달 -->
+<div class="modal-overlay hidden" id="onboarding-modal">
+<div class="modal-box">
+<div class="modal-title">🥔 100일 감자 농장 시작 가이드</div> 
+
+<div class="step-item">
+<div class="step-num">1</div>
+<div class="step-text">
+<h4>1~2월: 실내 육묘장 싹 틔우기</h4>
+<p>주 1~2회 가볍게 접속해 빛과 온도를 맞추고 씨감자 싹을 틔워주세요. 매일 오지 않아도 감자는 죽지 않습니다.</p>
+</div>
+</div> 
+
+<div class="step-item">
+<div class="step-num">2</div>
+<div class="step-text">
+<h4>3월 말: 실제 밭 파종 및 혜택 확정</h4>
+<p>여러분이 키운 싹 건강도에 따라 6월 수확 시 '알감자 덤'과 '특상급 우선 선별' 혜택이 결정됩니다.</p>
+</div>
+</div> 
+
+<div class="step-item">
+<div class="step-num">3</div>
+<div class="step-text">
+<h4>6월 중순: 진짜 햇감자 5kg 집으로 배송</h4>
+<p>100일간의 실제 농사 과정을 함께 지켜본 뒤, 농부가 직접 수확한 갓 캔 햇감자를 집 앞까지 보내드립니다.</p>
+</div>
+</div> 
+
+<div class="fee-notice">
+💰 초기 멤버 참가비: 30,000원<br/>
+<span style="font-weight:400; font-size:11px;">(100일 게임 참여 + 6월 햇감자 5kg + 택배비 모두 포함)</span>
+</div> 
+
+<button class="modal-close-btn" onclick="closeModal()">이해했어요! 내 씨감자 돌보러 가기</button>
+</div>
+</div> 
+
+<script>
+const STORAGE_KEY = 'potato_farm_nursery_v2'; 
+
+const tips = [
+"실제 감자 농사에서도 1~2월에 햇빛(산광최아)을 쬐어 굵고 보랏빛이 도는 싹을 틔워야 3월 파종 후 병에 강하게 자랍니다!",
+"씨감자 눈을 너무 많이 남기면 잔감자가 많아집니다. 튼튼한 눈 2~3개만 남겨야 굵고 실한 감자가 열립니다.",
+"육묘장 온도가 너무 높으면 싹이 길고 약하게 웃자랍니다. 15~20도 사이를 유지하는 것이 가장 좋습니다.",
+"실제 밭은 한 구역씩 쪼개지 않고 우리 멤버 모두의 공동 농장으로 함께 키워, 수확 후 가장 좋은 감자로 선별해 보내드립니다."
+]; 
+
+let state = {
+health: 0,
+sessions: 0,
+visited: false
+}; 
+
+let selectedEyes = 0;
+let isDisinfected = false; 
+
+function loadState() {
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved) {
+try {
+state = JSON.parse(saved);
+} catch (e) {
+console.error(e);
+}
+}
+if (!state.visited) {
+openModal();
+state.visited = true;
+saveState();
+}
+renderUI();
+} 
+
+function saveState() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+} 
+
+function openModal() {
+document.getElementById('onboarding-modal').classList.remove('hidden');
+} 
+
+function closeModal() {
+document.getElementById('onboarding-modal').classList.add('hidden');
+} 
+
+function updateSliders() {
+const light = document.getElementById('light-slider').value;
+const temp = document.getElementById('temp-slider').value;
+document.getElementById('light-val').innerText = light + '%';
+document.getElementById('temp-val').innerText = temp + '°C';
+} 
+
+function toggleEye(btn) {
+if (btn.classList.contains('selected')) {
+btn.classList.remove('selected');
+selectedEyes--;
+} else {
+if (selectedEyes >= 2) {
+alert('튼튼한 눈은 최대 2개까지만 선택할 수 있습니다!');
+return;
+}
+btn.classList.add('selected');
+selectedEyes++;
+}
+document.getElementById('selected-eyes-count').innerText = selectedEyes;
+} 
+
+function toggleDisinfect() {
+isDisinfected = !isDisinfected;
+const btn = document.getElementById('disinfect-btn');
+if (isDisinfected) {
+btn.classList.add('done');
+btn.innerText = '✅ 병해 예방 소독 완료!';
+} else {
+btn.classList.remove('done');
+btn.innerText = '✨ 터치해서 씨감자 겉면 병해 예방 소독하기';
+}
+} 
+
+function completeCare() {
+const light = parseInt(document.getElementById('light-slider').value, 10);
+const temp = parseInt(document.getElementById('temp-slider').value, 10); 
+
+if (light < 60 || light > 80) {
+alert('☀️ 채광 슬라이더를 적정 구간(60~80%)으로 맞춰주세요!');
+return;
+}
+if (temp < 15 || temp > 20) {
+alert('🌡️ 온도 슬라이더를 적정 구간(15~20°C)으로 맞춰주세요!');
+return;
+}
+if (selectedEyes < 2) {
+alert('🌱 튼튼한 씨감자 눈 2개를 선택해주세요!');
+return;
+}
+if (!isDisinfected) {
+alert('✨ 씨감자 겉면 소독 버튼을 터치해 완료해주세요!');
+return;
+} 
+
+state.sessions += 1;
+state.health = Math.min(100, state.health + 15);
+saveState(); 
+
+// 미션 입력 초기화 (다음 방문 대비)
+selectedEyes = 0;
+isDisinfected = false;
+document.getElementById('selected-eyes-count').innerText = '0';
+document.querySelectorAll('.eye-btn').forEach(b => b.classList.remove('selected'));
+const dBtn = document.getElementById('disinfect-btn');
+dBtn.classList.remove('done');
+dBtn.innerText = '✨ 터치해서 씨감자 겉면 병해 예방 소독하기'; 
+
+// 랜덤 농부 팁 교체
+const randomTip = tips[state.sessions % tips.length];
+document.getElementById('farmer-tip').innerHTML = <strong&gt;👨‍🌾 농부의 한 줄 팁:&lt;/strong&gt; ${randomTip}`; 
+
+renderUI(); 
+
+if (state.health >= 100) {
+alert('🎉 축하합니다! 씨감자 건강도 100%를 달성해 모든 6월 수확 혜택을 해금했습니다!');
+} else {
+alert(🌱 돌봄 완료! 씨감자 건강도가 +15% 올라${state.health}%가 되었습니다.\n(창을 닫아도 기록이 안전하게 저장됩니다)`);
+}
+} 
+
+function renderUI() {
+document.getElementById('session-count').innerText = 누적 돌봄: ${state.sessions}회; document.getElementById('health-percent').innerText = ``${state.health}%;
+document.getElementById('progress-fill').style.width = ${state.health}%; 
+
+const emojiEl = document.getElementById('potato-emoji');
+const labelEl = document.getElementById('stage-label');
+const descEl = document.getElementById('stage-desc'); 
+
+if (state.health === 0) {
+emojiEl.innerText = '🥔';
+labelEl.innerText = '휴면기 씨감자 (준비 단계)';
+descEl.innerText = '빛과 온도를 맞추고 튼튼한 눈을 골라 첫 싹을 깨워주세요.';
+} else if (state.health < 45) {
+emojiEl.innerText = '🥔✨';
+labelEl.innerText = 'Lv.1 깨어나는 씨감자';
+descEl.innerText = '씨감자 눈에서 작은 싹이 움트기 시작했습니다! 조금만 더 돌봐주세요.';
+} else if (state.health < 90) {
+emojiEl.innerText = '🌱🥔';
+labelEl.innerText = 'Lv.2 튼튼한 보랏빛 싹';
+descEl.innerText = '건강한 싹이 올라왔습니다! 6월 수확 시 알감자 덤 혜택이 확보되었습니다.';
+} else {
+emojiEl.innerText = '🌿🥔👑';
+labelEl.innerText = 'Lv.3 최상급 명품 씨감자';
+descEl.innerText = '3월 실제 밭에 심기 완벽한 상태입니다! 특상급 우선 선별 혜택이 확정되었습니다.';
+} 
+
+// 보상 해금 표시
+const r2 = document.getElementById('reward-2');
+const t2 = document.getElementById('tag-2');
+if (state.health >= 45) {
+r2.classList.add('unlocked');
+t2.innerText = '해금 완료!';
+} else {
+r2.classList.remove('unlocked');
+t2.innerText = '건강도 45% 해금';
+} 
+
+const r3 = document.getElementById('reward-3');
+const t3 = document.getElementById('tag-3');
+if (state.health >= 90) {
+r3.classList.add('unlocked');
+t3.innerText = '해금 완료!';
+} else {
+r3.classList.remove('unlocked');
+t3.innerText = '건강도 90% 해금';
+}
+} 
+
+function resetProgress() {
+if (confirm('테스트 기록(건강도 및 돌봄 횟수)을 0%로 초기화할까요?')) {
+localStorage.removeItem(STORAGE_KEY);
+state = { health: 0, sessions: 0, visited: true };
+saveState();
+renderUI();
+}
+} 
+
+loadState();
+</script>
+</body>
+</html>
